@@ -15,18 +15,25 @@
     <img class="hero-banner" src="assets/banner.png" alt="Al Tikhonou — Hands-on CTO, Principal Engineer, Software Architect">
     <p class="eyebrow">Hands-on CTO · Principal Engineer · Software Architect</p>
     <h1>Distributed systems, high-load architecture, performance engineering.</h1>
-    <p class="lead">I’m a technology executive and software architect with 17 years of experience building distributed systems, high-throughput billing platforms, real-time telecommunications infrastructure and performance engineering tools. I combine engineering leadership with hands-on development in Go, Python and C++.</p>
+    <p class="lead">I’ve spent 17 years building software where performance, correctness and reliability have direct business consequences.</p>
+    <p class="lead">From telecom billing and financial transaction processing to blockchain infrastructure and multibeam hydrographic surveys, my work has consistently involved complex systems operating under demanding conditions.</p>
+    <p class="lead">I’ve scaled an engineering organization from 6 to 60 people, and I still write code, investigate performance bottlenecks and build engineering tools.</p>
     <p class="muted">📍 Montevideo, Uruguay · Remote worldwide · Available for international contracts</p>
-    <a class="btn primary" href="https://alxtikhonov.github.io/river-survey-replay/">Open the live River Survey Replay demo ↗</a>
-    <a class="btn" href="portfolio.html">Engineering portfolio</a>
-    <a class="btn" href="contact.html">Contact &amp; availability</a>
+    <a class="btn primary" href="portfolio.html">Portfolio</a>
+    <a class="btn" href="assets/Al-Tikhonou-Resume.pdf">Download CV</a>
+    <a class="btn" href="https://www.linkedin.com/in/alasdair-thichonov/">LinkedIn</a>
+    <a class="btn" href="https://alxtikhonov.github.io/river-survey-replay/">Live Demo</a>
   </section>
-  <div class="kpi">
-    <div class="item"><strong>17 years</strong><span>Software engineering</span></div>
-    <div class="item"><strong>6 → 60</strong><span>Engineering group scaled</span></div>
-    <div class="item"><strong>Go · Python · C++</strong><span>Hands-on development</span></div>
-    <div class="item"><strong>Remote</strong><span>International contracts</span></div>
-  </div>
+  <h2>Engineering by Numbers</h2>
+  <table>
+    <tr><th>Result</th><th>Measurement conditions</th><th>Source</th></tr>
+    <tr><td><strong>101,000 measurements</strong> in the River Survey Replay demo dataset</td><td>Clean synthetic demo: 1,000 pings × 101 beams</td><td><a href="https://github.com/alxtikhonov/river-survey-replay/blob/main/docs/benchmark.json">benchmark</a></td></tr>
+    <tr><td><strong>20.5 ms</strong> worst single rewind across five runs</td><td>River Survey Replay 2D playback, recorded test machine; budget 250 ms</td><td><a href="https://github.com/alxtikhonov/river-survey-replay/blob/main/docs/benchmark.json">benchmark</a></td></tr>
+    <tr><td><strong>500,000 synthetic CDRs</strong></td><td>CDR Billing benchmark dataset: 250k Medio + 250k Sonus records</td><td><a href="https://github.com/alxtikhonov/cdr_billing/blob/main/benchmarks/RESULTS.md">benchmark</a></td></tr>
+    <tr><td><strong>19,142 records/sec</strong></td><td>CDR Billing, 1 worker on 1 CPU, 500,000 synthetic records; environment-specific</td><td><a href="https://github.com/alxtikhonov/cdr_billing/blob/main/benchmarks/RESULTS.md">benchmark</a></td></tr>
+    <tr><td><strong>6 → 60 people</strong> scaled</td><td>Engineering organization growth</td><td>Self-reported leadership experience</td></tr>
+  </table>
+  <p class="muted">All performance figures are published with their hardware and workload conditions in the linked benchmark files.</p>
   <h2>Professional highlights</h2>
   <ul class="list">
     <li>Distributed and high-throughput systems architecture.</li>
@@ -35,14 +42,18 @@
     <li>Performance engineering: load testing, profiling, capacity planning and bottleneck analysis.</li>
   </ul>
   <h2>Selected engineering projects</h2>
+  <p class="lead">Ordered by core positioning: performance engineering, enterprise architecture, distributed systems, geospatial engineering, infrastructure and backend architecture.</p>
   <div class="grid">
-    <a class="card project" href="https://github.com/alxtikhonov/river-survey-replay"><img src="assets/projects/river-survey-replay.png" alt="River Survey Replay"><div class="body"><span class="tag">Hydrography · Geospatial</span><h3>River Survey Replay</h3><p>Interactive multibeam survey replay and QA: real NOAA fragments, 3D bathymetry, slope-aware depth control, overlap comparison, GeoTIFF and Survey QA reports.</p><div class="links"><a href="https://alxtikhonov.github.io/river-survey-replay/">Live Demo</a><a href="case-studies.html#river">Case study</a><a href="https://github.com/alxtikhonov/river-survey-replay">Source</a></div></div></a>
-    <a class="card project" href="https://github.com/alxtikhonov/perf_doctor"><img src="assets/projects/perf_doctor.png" alt="perf_doctor"><div class="body"><span class="tag">Performance · Python</span><h3>perf_doctor</h3><p>AI-assisted performance diagnostics for distributed systems load tests: evidence-first bottleneck analysis and targeted next experiments.</p><div class="links"><a href="case-studies.html#perf_doctor">Case study</a><a href="https://github.com/alxtikhonov/perf_doctor">Source</a></div></div></a>
-    <a class="card project" href="https://github.com/alxtikhonov/cdr_billing"><img src="assets/projects/cdr_billing.png" alt="cdr_billing"><div class="body"><span class="tag">Telecom · Billing</span><h3>cdr_billing</h3><p>High-throughput wholesale VoIP CDR rating and billing pipeline: deduplication, rate matching, reconciliation and margin analysis.</p><div class="links"><a href="case-studies.html#cdr_billing">Case study</a><a href="https://github.com/alxtikhonov/cdr_billing">Source</a></div></div></a>
-    <a class="card project" href="https://github.com/alxtikhonov/web3load"><img src="assets/projects/web3load.png" alt="web3load"><div class="body"><span class="tag">Web3 · Go</span><h3>web3load</h3><p>Load-testing framework for blockchain RPC nodes, transactions and smart-contract flows with reproducible performance reports.</p><div class="links"><a href="case-studies.html#web3load">Case study</a><a href="https://github.com/alxtikhonov/web3load">Source</a></div></div></a>
-    <a class="card project" href="https://github.com/alxtikhonov/deployment-risk-analyzer"><img src="assets/projects/deployment-risk-analyzer.png" alt="deployment-risk-analyzer"><div class="body"><span class="tag">DevOps · Risk</span><h3>deployment-risk-analyzer</h3><p>Infrastructure change risk analysis for Terraform, Helm and Kubernetes changes with policy checks and PR-ready reports.</p><div class="links"><a href="case-studies.html#deployment-risk-analyzer">Case study</a><a href="https://github.com/alxtikhonov/deployment-risk-analyzer">Source</a></div></div></a>
-    <a class="card project" href="https://github.com/alxtikhonov/high-volume-billing-example"><img src="assets/projects/high-volume-billing-example.png" alt="high-volume-billing-example"><div class="body"><span class="tag">Billing · Go</span><h3>high-volume-billing-example</h3><p>Go example of an online high-volume billing transaction path with API, workers, Redis and PostgreSQL.</p><div class="links"><a href="case-studies.html#high-volume-billing-example">Case study</a><a href="https://github.com/alxtikhonov/high-volume-billing-example">Source</a></div></div></a>
+    <a class="card project" href="https://github.com/alxtikhonov/perf_doctor"><img src="assets/projects/perf_doctor.png" alt="perf_doctor"><div class="body"><span class="tag">Performance Engineering</span><h3>perf_doctor</h3><p>AI-assisted performance diagnostics for distributed systems load tests: evidence-first bottleneck analysis and targeted next experiments.</p><div class="links"><a href="case-studies.html#perf_doctor">Case study</a><a href="https://github.com/alxtikhonov/perf_doctor">Source</a></div></div></a>
+    <a class="card project" href="https://github.com/alxtikhonov/cdr_billing"><img src="assets/projects/cdr_billing.png" alt="cdr_billing"><div class="body"><span class="tag">Enterprise Architecture</span><h3>cdr_billing</h3><p>High-throughput wholesale VoIP CDR rating and billing pipeline: deduplication, rate matching, reconciliation and margin analysis.</p><div class="links"><a href="case-studies.html#cdr_billing">Case study</a><a href="https://github.com/alxtikhonov/cdr_billing">Source</a></div></div></a>
+    <a class="card project" href="https://github.com/alxtikhonov/web3load"><img src="assets/projects/web3load.png" alt="web3load"><div class="body"><span class="tag">Distributed Systems</span><h3>web3load</h3><p>Load-testing framework for blockchain RPC nodes, transactions and smart-contract flows with reproducible performance reports.</p><div class="links"><a href="case-studies.html#web3load">Case study</a><a href="https://github.com/alxtikhonov/web3load">Source</a></div></div></a>
+    <a class="card project" href="https://github.com/alxtikhonov/river-survey-replay"><img src="assets/projects/river-survey-replay.png" alt="River Survey Replay"><div class="body"><span class="tag">Geospatial Engineering</span><h3>River Survey Replay</h3><p>Interactive multibeam survey replay and QA: real NOAA fragments, 3D bathymetry, slope-aware depth control, overlap comparison, GeoTIFF and Survey QA reports.</p><div class="links"><a href="https://alxtikhonov.github.io/river-survey-replay/">Live Demo</a><a href="case-studies.html#river-survey-replay">Case study</a><a href="https://github.com/alxtikhonov/river-survey-replay">Source</a></div></div></a>
+    <a class="card project" href="https://github.com/alxtikhonov/deployment-risk-analyzer"><img src="assets/projects/deployment-risk-analyzer.png" alt="deployment-risk-analyzer"><div class="body"><span class="tag">Infrastructure</span><h3>deployment-risk-analyzer</h3><p>Infrastructure change risk analysis for Terraform, Helm and Kubernetes changes with policy checks and PR-ready reports.</p><div class="links"><a href="case-studies.html#deployment-risk-analyzer">Case study</a><a href="https://github.com/alxtikhonov/deployment-risk-analyzer">Source</a></div></div></a>
+    <a class="card project" href="https://github.com/alxtikhonov/high-volume-billing-example"><img src="assets/projects/high-volume-billing-example.png" alt="high-volume-billing-example"><div class="body"><span class="tag">Backend Architecture</span><h3>high-volume-billing-example</h3><p>Go example of an online high-volume billing transaction path with API, workers, Redis and PostgreSQL.</p><div class="links"><a href="case-studies.html#high-volume-billing-example">Case study</a><a href="https://github.com/alxtikhonov/high-volume-billing-example">Source</a></div></div></a>
   </div>
+  <h2>Live interactive demo</h2>
+  <p class="lead">The flagship interactive demo runs entirely as static resources: synthetic clean/faulty runs, two real NOAA NCEI cruise fragments, 3D bathymetry, slope-aware QA, overlap comparison, GeoTIFF export and survey QA reports.</p>
+  <p><a class="btn primary" href="https://alxtikhonov.github.io/river-survey-replay/">Open River Survey Replay live demo ↗</a> <a class="btn" href="demos.html">More demos and sample outputs</a></p>
   <p class="muted" style="margin-top:18px">All featured projects are original repositories. Forked and upstream projects are tracked separately as open-source contributions on the <a href="https://github.com/alxtikhonov">GitHub profile</a>.</p>
 </main>
 <footer class="site"><div class="wrap"><span>© <span data-year>2026</span> Al Tikhonou · Montevideo, Uruguay</span><span><a href="https://github.com/alxtikhonov">GitHub</a> · <a href="https://www.linkedin.com/in/alasdair-thichonov/">LinkedIn</a> · <a href="mailto:alasdair.thichonov@outlook.com">Email</a></span></div></footer>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Designing a high-throughput CDR billing pipeline — Al Tikhonou</title><meta name="description" content="Architecture and trade-offs for a high-throughput CDR rating and billing pipeline."><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="site"><div class="wrap nav"><a class="brand" href="index.html"><span class="brand-mark">AT</span><span>Al Tikhonou</span></a><nav class="nav-links"><a href="index.html">Home</a><a href="portfolio.html">Portfolio</a><a href="case-studies.html">Case Studies</a><a href="demos.html">Interactive Demos</a><a href="articles.html">Articles</a><a href="experience.html">Experience</a><a href="contact.html">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="eyebrow">Telecom billing</p>
+<h1>Designing a high-throughput CDR billing pipeline</h1>
+<p class="muted">Published December 16, 2026 · Al Tikhonou</p>
+<article class="card" style="max-width:900px;padding:32px;margin-top:20px">
+<p>Wholesale VoIP billing has two requirements that pull against each other: throughput and financial exactness. A rating engine must process large volumes of call detail records (CDRs) quickly, and every rated record must remain traceable to its source, its rate decision and its routing path. A fast pipeline that cannot explain a number is not a billing system; it is a random number generator with a queue.</p>
+<h2>Pipeline shape</h2>
+<p><a href="https://github.com/alxtikhonov/cdr_billing">cdr_billing</a> uses a simple but deliberate shape:</p>
+<pre class="code">Medio / Sonus CDR files
+        │
+        ▼
+compute_byte_range_shards()  — newline-safe, N shards per file
+        │
+        ▼
+ProcessPoolExecutor (workers=N, shared-nothing)
+  parse → dedup → rate → route → aggregate → write
+        │
+        ▼
+reduce: ShardStats + DedupStats + Aggregator
+        │
+        ├──► rated/*.parquet (or .csv)
+        ├──► aggregate_report.csv
+        └──► malformed / duplicates / unrated samples
+        │
+        ▼
+optional DuckDB pass for analytical verification
+</pre>
+<p>Each worker reads a byte range, loads the reference tables it needs, and writes its own output shards. There is no shared mutable state during the hot path. That design makes the worker easy to reason about and allows sharding to scale with cores. The cost is that each worker loads its own copy of the rate deck and routing table, and process startup is not free. On constrained hardware those costs can dominate; the benchmark documentation says so explicitly instead of pretending the scaling curve is always linear.</p>
+<h2>Financial accuracy</h2>
+<p>Floating point is a poor default for money. Rate matching, aggregation and reconciliation use decimal semantics with explicit rounding (ROUND_HALF_UP) when parsing rates, and repeated reconciliation totals are compared within a defined tolerance. The <a href="https://github.com/alxtikhonov/cdr_billing/blob/main/docs/financial-accuracy.md">financial accuracy notes</a> explain the rules and where the implementation is intentionally strict.</p>
+<p>Deduplication is treated as part of billing correctness, not as a cleanup step. CDRs can be duplicated in the source or across shards; the pipeline reports duplicates and can use exact or Bloom-filter strategies. At moderate key cardinality, an exact set is usually cheaper in CPU; a Bloom filter trades CPU for a much smaller memory footprint at large key counts. That is a measurement-driven choice, not a default that should be baked into every deployment.</p>
+<h2>What the benchmarks actually show</h2>
+<p>The original benchmark dataset contains <strong>500,000 synthetic CDRs</strong> (250,000 Medio + 250,000 Sonus, about 0.1% malformed and 0.05% duplicate). On a 1-vCPU environment, the measured baseline was <strong>19,142 records/sec</strong> with one worker. On a 12-logical-CPU Windows machine, a later run measured 12,320 / 17,812 / 28,068 / 44,149 / 43,905 rows/sec for 1 / 2 / 4 / 8 / 12 workers, respectively. These numbers are environment-specific; they are useful as a reproducible starting point, not as a promise about production hardware.</p>
+<p>The project also compares engine paths. Multiprocessing is the heavy lifting pipeline; DuckDB is an optional analytical pass over rated output and a cross-check for reconciliation. In the 1M-record run, the 8-worker pipeline took 15.635 s (63,958 rows/sec) while DuckDB's aggregate over already-rated Parquet took 0.0899 s (11.10M rows/sec) and its dedup verification took 0.261 s (3.82M rows/sec). That is not a like-for-like end-to-end replacement claim: DuckDB is not doing the CDR parsing and rating there. It is a validation and analytics tool, and the docs label it that way.</p>
+<h2>Reconciliation is a product feature</h2>
+<p>The reconciliation example compares our rated output against a synthetic counterparty result and reports matched rows, variances, and missing rows on each side. In the committed example, 50,000 synthetic lines produced 49,923 rated rows; the pure-Python comparison matched 48,882 rows within tolerance and surfaced 528 variance rows, 513 missing in the counterparty and 250 missing on our side. A DuckDB cross-check was run as an independent path. The point is that financial differences should be inspectable as a report, not discovered weeks later as a mysterious total mismatch.</p>
+<h2>Trade-offs</h2>
+<p>The architecture is intentionally boring in places. Shared-nothing workers make correctness and scaling easier to reason about; they also duplicate reference-table memory and make very small batches inefficient. Multiprocessing avoids Python GIL contention for CPU-heavy parsing; it adds process overhead and makes cross-worker coordination expensive. DuckDB simplifies analytical checks; it does not remove the need for a deterministic rating engine. Exact dedup is simple and fast at moderate scale; Bloom filters become attractive when cardinality makes exact sets expensive in memory.</p>
+<p>I would rather publish those trade-offs, the measured conditions and the failure modes than claim a single “fastest” number. That is what makes a billing pipeline reviewable.</p>
+<p><a href="https://github.com/alxtikhonov/cdr_billing">Read the code, architecture, benchmarks and reconciliation example →</a></p>
+</article>
+</main>
+<footer class="site"><div class="wrap"><span>© <span data-year>2026</span> Al Tikhonou · Montevideo, Uruguay</span><span><a href="https://github.com/alxtikhonov">GitHub</a> · <a href="https://www.linkedin.com/in/alasdair-thichonov/">LinkedIn</a> · <a href="mailto:alasdair.thichonov@outlook.com">Email</a></span></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

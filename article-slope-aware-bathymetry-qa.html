@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Slope-aware QA for multibeam soundings — Al Tikhonou</title><meta name="description" content="Reducing false outlier flags on steep seabed geometry while preserving source traceability."><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="site"><div class="wrap nav"><a class="brand" href="index.html"><span class="brand-mark">AT</span><span>Al Tikhonou</span></a><nav class="nav-links"><a href="index.html">Home</a><a href="portfolio.html">Portfolio</a><a href="case-studies.html">Case Studies</a><a href="demos.html">Interactive Demos</a><a href="articles.html">Articles</a><a href="experience.html">Experience</a><a href="contact.html">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="eyebrow">Hydrography</p>
+<h1>Slope-aware QA for multibeam soundings</h1>
+<p class="muted">Published December 16, 2026 · Al Tikhonou</p>
+<article class="card" style="max-width:900px;padding:32px;margin-top:20px">
+<p>A multibeam QA workflow should answer two different questions separately: “is this sounding consistent with its neighbours?” and “is this sounding wrong?” A simple depth jump can be a bad sounding, but it can also be the correct depth on a steep slope or an asymmetric feature. If the QA rule assumes a flat seabed, it will flag real geometry as noise and erode trust in the review queue.</p>
+<h2>Why a neighbour median is not enough</h2>
+<p>The classic outlier check compares each beam with the median of nearby beams. On flat terrain that works well. On a slope, however, the centre beam is expected to differ from its cross-track neighbours by a systematic amount. A plain median treats the geological trend as an anomaly. The larger the slope or the more asymmetric the swath, the more false flags the median produces.</p>
+<p><a href="https://github.com/alxtikhonov/river-survey-replay">River Survey Replay</a> uses a slope-aware local prediction instead: a robust local trend estimate (Theil–Sen over neighbouring beams) predicts the expected depth at the centre beam, with a local-median fallback for small pings. The beam is flagged when its residual against that prediction exceeds the configured threshold, with uncertainty and gap flags kept separate. Raw data are never mutated; a review flag means “inspect this”, not “delete this”.</p>
+<h2>The data path</h2>
+<p>The browser implementation runs in a module Web Worker. Navigation and beam records are parsed and validated, positions are projected with a local azimuthal equidistant (AEQD) projection, and beams are georeferenced to the survey area. The replay engine builds deterministic prefix states so the UI can rewind exactly without recomputing everything; the result is rendered through Canvas 2D for map, profile, timeline and 3D views. The Go stream emulator exercises a two-channel transport (navigation + bathymetry pings) with deterministic delay, reordering and packet-loss policies.</p>
+<p>The architecture is shown in <a href="https://github.com/alxtikhonov/river-survey-replay/blob/main/assets/architecture.svg">assets/architecture.svg</a>. Two real public NOAA NCEI cruise fragments (B00155 and B00156) are included alongside synthetic clean and faulty demos. Their source provenance, checksums and independent point checks are documented in the repository; NOAA XYZ and MB-System mblist outputs were used as cross-checks.</p>
+<h2>Measured behaviour</h2>
+<p>The clean synthetic demo contains <strong>101,000 beam measurements</strong> (1,000 pings × 101 beams). The rewind benchmark records a <strong>20.5 ms worst single rewind across five runs</strong> on the recorded test machine, against a 250 ms budget. The README also documents the coverage and grid caveats: coverage is a grid-fill metric, not an accuracy standard, and AEQD is a local approximation rather than a survey-grade ellipsoidal projection.</p>
+<h2>What the QA report captures</h2>
+<p>Every run can export a Survey QA Report with source hashes, coverage, beam statistics, navigation status, overlap comparison, measurement density and an event list. Each event is traceable to a source row, so a reviewer can move from a flag to the raw record without guessing. The report and the interactive view are two representations of the same deterministic state; this matters when a reviewer needs to defend a decision after the browser session is gone.</p>
+<h2>Limitations and responsible use</h2>
+<p>This is a training and review aid, not a navigation or survey-acceptance product. The raw NOAA fragments are not quality-controlled for survey acceptance. The slope model is a local robust estimate, not a full hydrodynamic or geostatistical model; it can still miss coherent errors shared by neighbouring beams. Thresholds are configurable and should be chosen for the survey context. The project exposes these limits in its documentation so that a 3D view and a green coverage number are not mistaken for certification.</p>
+<h2>Why I built it</h2>
+<p>Hydrographic data is a good test of engineering discipline: geometry, streaming order, provenance, UI performance and uncertainty all meet in one workflow. A survey replay must be fast enough to feel interactive and exact enough to reproduce a review later. That combination — deterministic processing, explicit data provenance and honest limitations — is the same pattern I bring to performance tooling and billing systems.</p>
+<p><a href="https://alxtikhonov.github.io/river-survey-replay/">Open the live demo</a> · <a href="https://github.com/alxtikhonov/river-survey-replay">Read the source and benchmark →</a></p>
+</article>
+</main>
+<footer class="site"><div class="wrap"><span>© <span data-year>2026</span> Al Tikhonou · Montevideo, Uruguay</span><span><a href="https://github.com/alxtikhonov">GitHub</a> · <a href="https://www.linkedin.com/in/alasdair-thichonov/">LinkedIn</a> · <a href="mailto:alasdair.thichonov@outlook.com">Email</a></span></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

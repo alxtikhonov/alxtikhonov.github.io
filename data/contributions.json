@@ -1,0 +1,182 @@
+{
+  "generatedAt": "2026-12-16T12:28:38Z",
+  "user": "alxtikhonov",
+  "source": "https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aalxtikhonov&type=pullrequests",
+  "totalMergedPullRequests": 17,
+  "totalRepositories": 6,
+  "repositories": [
+    {
+      "repository": "CedricBonjour/nanocell-csv",
+      "url": "https://github.com/CedricBonjour/nanocell-csv",
+      "mergedCount": 1,
+      "firstMergedAt": "2026-12-16T07:15:10Z",
+      "latestMergedAt": "2026-12-16T07:15:10Z",
+      "pullRequests": [
+        {
+          "number": 86,
+          "title": "fix(export): keep JSON keys unique when a suffixed header collides",
+          "url": "https://github.com/CedricBonjour/nanocell-csv/pull/86",
+          "mergedAt": "2026-12-16T07:15:10Z",
+          "comments": 1
+        }
+      ]
+    },
+    {
+      "repository": "loophalt/loophalt",
+      "url": "https://github.com/loophalt/loophalt",
+      "mergedCount": 11,
+      "firstMergedAt": "2026-12-07T03:25:34Z",
+      "latestMergedAt": "2026-12-16T04:45:08Z",
+      "pullRequests": [
+        {
+          "number": 1122,
+          "title": "feat(JWT001): port to Ruby — JWT.decode with a nil key or verify=false",
+          "url": "https://github.com/loophalt/loophalt/pull/1122",
+          "mergedAt": "2026-12-16T04:45:08Z",
+          "comments": 2
+        },
+        {
+          "number": 1113,
+          "title": "feat(CORS001): port to Ruby — wildcard Access-Control-Allow-Origin",
+          "url": "https://github.com/loophalt/loophalt/pull/1113",
+          "mergedAt": "2026-12-15T18:44:07Z",
+          "comments": 3
+        },
+        {
+          "number": 1047,
+          "title": "fix(CMD002): honor Python allowlist guards",
+          "url": "https://github.com/loophalt/loophalt/pull/1047",
+          "mergedAt": "2026-12-15T09:28:12Z",
+          "comments": 5
+        },
+        {
+          "number": 988,
+          "title": "feat(CSRF002): flag Django views decorated with @csrf_exempt",
+          "url": "https://github.com/loophalt/loophalt/pull/988",
+          "mergedAt": "2026-12-12T17:28:04Z",
+          "comments": 4
+        },
+        {
+          "number": 938,
+          "title": "feat(SES001): flag Django logins that never rotate the session key",
+          "url": "https://github.com/loophalt/loophalt/pull/938",
+          "mergedAt": "2026-12-11T06:27:42Z",
+          "comments": 5
+        },
+        {
+          "number": 761,
+          "title": "feat(PLG001): flag Go plugins loaded from a user-controlled path",
+          "url": "https://github.com/loophalt/loophalt/pull/761",
+          "mergedAt": "2026-12-08T10:32:17Z",
+          "comments": 5
+        },
+        {
+          "number": 742,
+          "title": "fix(cache): treat replayed cache entries as untrusted input",
+          "url": "https://github.com/loophalt/loophalt/pull/742",
+          "mergedAt": "2026-12-08T07:38:18Z",
+          "comments": 11
+        },
+        {
+          "number": 760,
+          "title": "feat(LIB001): flag native libraries loaded from a user-controlled path",
+          "url": "https://github.com/loophalt/loophalt/pull/760",
+          "mergedAt": "2026-12-08T06:55:31Z",
+          "comments": 2
+        },
+        {
+          "number": 741,
+          "title": "fix(CMD002): do not flag commands built from int()/float() casts",
+          "url": "https://github.com/loophalt/loophalt/pull/741",
+          "mergedAt": "2026-12-07T05:42:44Z",
+          "comments": 2
+        },
+        {
+          "number": 736,
+          "title": "test(fixtures): pin TIMEOUT001 on py_vuln.py",
+          "url": "https://github.com/loophalt/loophalt/pull/736",
+          "mergedAt": "2026-12-07T03:38:22Z",
+          "comments": 3
+        },
+        {
+          "number": 735,
+          "title": "test(fixtures): pin JWT001 on py_vuln.py",
+          "url": "https://github.com/loophalt/loophalt/pull/735",
+          "mergedAt": "2026-12-07T03:25:34Z",
+          "comments": 3
+        }
+      ]
+    },
+    {
+      "repository": "chandraphp/bedrock-core",
+      "url": "https://github.com/chandraphp/bedrock-core",
+      "mergedCount": 1,
+      "firstMergedAt": "2026-12-16T03:48:05Z",
+      "latestMergedAt": "2026-12-16T03:48:05Z",
+      "pullRequests": [
+        {
+          "number": 30,
+          "title": "test: cover RetryPolicy edge cases",
+          "url": "https://github.com/chandraphp/bedrock-core/pull/30",
+          "mergedAt": "2026-12-16T03:48:05Z",
+          "comments": 1
+        }
+      ]
+    },
+    {
+      "repository": "n-IA-hane/esphome-intercom",
+      "url": "https://github.com/n-IA-hane/esphome-intercom",
+      "mergedCount": 1,
+      "firstMergedAt": "2026-12-15T07:00:41Z",
+      "latestMergedAt": "2026-12-15T07:00:41Z",
+      "pullRequests": [
+        {
+          "number": 180,
+          "title": "fix: keep browser preferences changed before the account endpoint resolves",
+          "url": "https://github.com/n-IA-hane/esphome-intercom/pull/180",
+          "mergedAt": "2026-12-15T07:00:41Z",
+          "comments": 2
+        }
+      ]
+    },
+    {
+      "repository": "bloomberg/causal-ts",
+      "url": "https://github.com/bloomberg/causal-ts",
+      "mergedCount": 1,
+      "firstMergedAt": "2026-12-08T18:40:49Z",
+      "latestMergedAt": "2026-12-08T18:40:49Z",
+      "pullRequests": [
+        {
+          "number": 266,
+          "title": "fix(regime): do not assign a regime to a row with a missing indicator",
+          "url": "https://github.com/bloomberg/causal-ts/pull/266",
+          "mergedAt": "2026-12-08T18:40:49Z",
+          "comments": 1
+        }
+      ]
+    },
+    {
+      "repository": "OfinTech/ofinTech-Desk",
+      "url": "https://github.com/OfinTech/ofinTech-Desk",
+      "mergedCount": 2,
+      "firstMergedAt": "2026-12-08T07:58:23Z",
+      "latestMergedAt": "2026-12-08T13:59:03Z",
+      "pullRequests": [
+        {
+          "number": 116,
+          "title": "docs: the statement corpus holds six shapes, not four (#19)",
+          "url": "https://github.com/OfinTech/ofinTech-Desk/pull/116",
+          "mergedAt": "2026-12-08T13:59:03Z",
+          "comments": 1
+        },
+        {
+          "number": 113,
+          "title": "test(fixtures): read a statement from a workbook's second tab (#19)",
+          "url": "https://github.com/OfinTech/ofinTech-Desk/pull/113",
+          "mergedAt": "2026-12-08T07:58:23Z",
+          "comments": 1
+        }
+      ]
+    }
+  ]
+}

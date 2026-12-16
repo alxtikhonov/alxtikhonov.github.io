@@ -110,6 +110,17 @@ def main() -> int:
         "repositories": repos,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    if OUT.exists():
+        try:
+            previous = json.loads(OUT.read_text(encoding="utf-8"))
+            previous.pop("generatedAt", None)
+        except (OSError, json.JSONDecodeError):
+            previous = None
+        current = dict(data)
+        current.pop("generatedAt", None)
+        if previous == current:
+            print("No contribution data changes.")
+            return 0
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(
         f"Wrote {OUT.relative_to(ROOT)}: {data['totalMergedPullRequests']} merged PRs "

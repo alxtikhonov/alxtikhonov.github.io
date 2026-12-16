@@ -22,7 +22,7 @@ function formatDate(iso) {
   if (!iso) return "";
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return escapeHtml(iso);
-  return date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+  return date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
 }
 
 async function loadContributions() {
@@ -76,7 +76,7 @@ function renderFullContributions(data) {
     stats.innerHTML = `
       <div class="item"><strong>${data.totalMergedPullRequests}</strong><span>Merged PRs</span></div>
       <div class="item"><strong>${data.totalRepositories}</strong><span>External repositories</span></div>
-      <div class="item"><strong>${data.repositories.reduce((n, r) => n + r.mergedCount, 0)}</strong><span>Accepted code contributions</span></div>
+      <div class="item"><strong>${data.repositories.filter((r) => r.mergedCount > 1).length}</strong><span>Repositories with 2+ PRs</span></div>
       <div class="item"><strong>${formatDate(data.repositories[0]?.latestMergedAt)}</strong><span>Latest merge</span></div>
     `;
   }

@@ -28,18 +28,22 @@ jobs:
         run: python scripts/sync_contributions.py
 
       - name: Commit updates
+        id: commit
         run: |
           git config user.name "Al Tikhonou"
           git config user.email "264257406+alxtikhonov@users.noreply.github.com"
           git add data/contributions.json
           if git diff --cached --quiet; then
             echo "Contribution data is already up to date."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore: sync open-source contributions"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Trigger GitHub Pages build
+        if: steps.commit.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

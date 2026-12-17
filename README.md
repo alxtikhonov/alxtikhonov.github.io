@@ -9,3 +9,7 @@ Pages: Home, Engineering Portfolio, Case Studies, Interactive Demos, Technical A
 ## Automatic open-source contributions
 
 `scripts/sync_contributions.py` builds `data/contributions.json` from merged pull requests authored by `alxtikhonov` in external repositories. `.github/workflows/sync-contributions.yml` runs daily and on demand, commits updates, and triggers a Pages rebuild. The home page and `open-source.html` render the data via `site.js`.
+
+## License
+
+MIT License. See [`LICENSE`](LICENSE).

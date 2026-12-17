@@ -1,22 +1,29 @@
 {
-  "generatedAt": "2026-12-16T12:30:07Z",
+  "generatedAt": "2026-12-17T07:24:25Z",
   "user": "alxtikhonov",
   "source": "https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aalxtikhonov&type=pullrequests",
-  "totalMergedPullRequests": 17,
+  "totalMergedPullRequests": 19,
   "totalRepositories": 6,
   "repositories": [
     {
-      "repository": "CedricBonjour/nanocell-csv",
-      "url": "https://github.com/CedricBonjour/nanocell-csv",
-      "mergedCount": 1,
-      "firstMergedAt": "2026-12-16T07:15:10Z",
-      "latestMergedAt": "2026-12-16T07:15:10Z",
+      "repository": "chandraphp/bedrock-core",
+      "url": "https://github.com/chandraphp/bedrock-core",
+      "mergedCount": 2,
+      "firstMergedAt": "2026-12-16T03:48:05Z",
+      "latestMergedAt": "2026-12-17T02:59:36Z",
       "pullRequests": [
         {
-          "number": 86,
-          "title": "fix(export): keep JSON keys unique when a suffixed header collides",
-          "url": "https://github.com/CedricBonjour/nanocell-csv/pull/86",
-          "mergedAt": "2026-12-16T07:15:10Z",
+          "number": 40,
+          "title": "feat(pricing): add per-model price table for Anthropic and OpenAI",
+          "url": "https://github.com/chandraphp/bedrock-core/pull/40",
+          "mergedAt": "2026-12-17T02:59:36Z",
+          "comments": 0
+        },
+        {
+          "number": 30,
+          "title": "test: cover RetryPolicy edge cases",
+          "url": "https://github.com/chandraphp/bedrock-core/pull/30",
+          "mergedAt": "2026-12-16T03:48:05Z",
           "comments": 1
         }
       ]
@@ -24,10 +31,17 @@
     {
       "repository": "loophalt/loophalt",
       "url": "https://github.com/loophalt/loophalt",
-      "mergedCount": 11,
+      "mergedCount": 12,
       "firstMergedAt": "2026-12-07T03:25:34Z",
-      "latestMergedAt": "2026-12-16T04:45:08Z",
+      "latestMergedAt": "2026-12-16T17:59:41Z",
       "pullRequests": [
+        {
+          "number": 1143,
+          "title": "feat(CORS001): port to C# — AllowAnyOrigin / WithOrigins wildcard",
+          "url": "https://github.com/loophalt/loophalt/pull/1143",
+          "mergedAt": "2026-12-16T17:59:41Z",
+          "comments": 2
+        },
         {
           "number": 1122,
           "title": "feat(JWT001): port to Ruby — JWT.decode with a nil key or verify=false",
@@ -108,17 +122,17 @@
       ]
     },
     {
-      "repository": "chandraphp/bedrock-core",
-      "url": "https://github.com/chandraphp/bedrock-core",
+      "repository": "CedricBonjour/nanocell-csv",
+      "url": "https://github.com/CedricBonjour/nanocell-csv",
       "mergedCount": 1,
-      "firstMergedAt": "2026-12-16T03:48:05Z",
-      "latestMergedAt": "2026-12-16T03:48:05Z",
+      "firstMergedAt": "2026-12-16T07:15:10Z",
+      "latestMergedAt": "2026-12-16T07:15:10Z",
       "pullRequests": [
         {
-          "number": 30,
-          "title": "test: cover RetryPolicy edge cases",
-          "url": "https://github.com/chandraphp/bedrock-core/pull/30",
-          "mergedAt": "2026-12-16T03:48:05Z",
+          "number": 86,
+          "title": "fix(export): keep JSON keys unique when a suffixed header collides",
+          "url": "https://github.com/CedricBonjour/nanocell-csv/pull/86",
+          "mergedAt": "2026-12-16T07:15:10Z",
           "comments": 1
         }
       ]

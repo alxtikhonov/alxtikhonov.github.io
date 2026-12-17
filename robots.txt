@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alxtikhonov.github.io/sitemap.xml

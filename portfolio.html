@@ -4,13 +4,40 @@
 <body>
 <header class="site"><div class="wrap nav"><a class="brand" href="index.html"><span class="brand-mark">AT</span><span>Al Tikhonou</span></a><nav class="nav-links"><a href="index.html">Home</a><a href="portfolio.html">Portfolio</a><a href="case-studies.html">Case Studies</a><a href="demos.html">Interactive Demos</a><a href="articles.html">Articles</a><a href="open-source.html">Open Source</a><a href="experience.html">Experience</a><a href="contact.html">Contact</a></nav></div></header>
 <main class="wrap">
-<p class="eyebrow">Engineering Portfolio</p><h1>Systems built for measurable behaviour.</h1><p class="lead">Six original projects across performance engineering, telecom billing, blockchain infrastructure, geospatial data processing and deployment risk analysis.</p>
+<p class="eyebrow">Engineering Portfolio</p><h1>Systems built for measurable behaviour.</h1><p class="lead">Engineering projects in performance testing, QA automation, telecom billing, blockchain infrastructure, geospatial processing and deployment risk analysis.</p>
 <div class="card project" id="perf_doctor" style="margin:18px 0"><img src="assets/projects/perf_doctor.png" alt="perf_doctor"><div class="body"><span class="tag">1 · Performance Engineering</span><h3>perf_doctor</h3><p>Load-test post-mortems often jump from a single hot graph to an unsupported conclusion. perf_doctor correlates load-test results, infrastructure metrics and application behaviour, separating measured evidence from hypotheses and recommending the next experiment.</p><p class="muted"><strong>Stack:</strong> Python, statistics, evidence model, CLI</p><div class="links"><a class="btn" href="https://github.com/alxtikhonov/perf_doctor">Source</a><a class="btn" href="case-studies.html#perf_doctor">Case study</a></div></div></div>
 <div class="card project" id="cdr_billing" style="margin:18px 0"><img src="assets/projects/cdr_billing.png" alt="cdr_billing"><div class="body"><span class="tag">2 · Enterprise Architecture</span><h3>cdr_billing</h3><p>Wholesale VoIP traffic needs accurate CDR parsing, deduplication, rate matching, reconciliation and margin visibility. cdr_billing is a batch pipeline with multiprocessing and DuckDB options and reproducible benchmarks.</p><p class="muted"><strong>Stack:</strong> Python, DuckDB, Parquet/CSV, multiprocessing</p><div class="links"><a class="btn" href="https://github.com/alxtikhonov/cdr_billing">Source</a><a class="btn" href="case-studies.html#cdr_billing">Case study</a></div></div></div>
 <div class="card project" id="web3load" style="margin:18px 0"><img src="assets/projects/web3load.png" alt="web3load"><div class="body"><span class="tag">3 · Distributed Systems</span><h3>web3load</h3><p>RPC infrastructure must be tested as real transaction flows, not generic HTTP requests. Web3Load is a Go framework for evaluating nodes, transactions and smart-contract performance.</p><p class="muted"><strong>Stack:</strong> Go, RPC, EVM, reporting</p><div class="links"><a class="btn" href="https://github.com/alxtikhonov/web3load">Source</a><a class="btn" href="case-studies.html#web3load">Case study</a></div></div></div>
 <div class="card project" id="river-survey-replay" style="margin:18px 0"><img src="assets/projects/river-survey-replay.png" alt="River Survey Replay"><div class="body"><span class="tag">4 · Geospatial Engineering</span><h3>River Survey Replay</h3><p>Recorded multibeam surveys need an auditable QA loop before leaving the site. River Survey Replay turns synthetic and real NOAA NCEI runs into a deterministic replay with map, 3D bathymetry, profile, timeline, slope-aware flags, overlap QA and exports.</p><p class="muted"><strong>Stack:</strong> JavaScript, Canvas, Web Worker, Python, Go</p><div class="links"><a class="btn primary" href="https://alxtikhonov.github.io/river-survey-replay/">Live Demo ↗</a><a class="btn" href="https://github.com/alxtikhonov/river-survey-replay">Source</a><a class="btn" href="case-studies.html#river-survey-replay">Case study</a></div></div></div>
 <div class="card project" id="deployment-risk-analyzer" style="margin:18px 0"><img src="assets/projects/deployment-risk-analyzer.png" alt="deployment-risk-analyzer"><div class="body"><span class="tag">5 · Infrastructure</span><h3>deployment-risk-analyzer</h3><p>Infrastructure changes need review before deployment. deployment-risk-analyzer validates Terraform, Helm and Kubernetes manifests, applies policy checks, scores risk and produces PR-ready reports.</p><p class="muted"><strong>Stack:</strong> Python, policy engine, Terraform, Helm, Kubernetes</p><div class="links"><a class="btn" href="https://github.com/alxtikhonov/deployment-risk-analyzer">Source</a><a class="btn" href="case-studies.html#deployment-risk-analyzer">Case study</a></div></div></div>
 <div class="card project" id="high-volume-billing-example" style="margin:18px 0"><img src="assets/projects/high-volume-billing-example.png" alt="high-volume-billing-example"><div class="body"><span class="tag">6 · Backend Architecture</span><h3>high-volume-billing-example</h3><p>Complementary to cdr_billing: this example demonstrates an online Go billing transaction path with API, workers, Redis, PostgreSQL and a load simulator.</p><p class="muted"><strong>Stack:</strong> Go, Redis, PostgreSQL, Docker</p><div class="links"><a class="btn" href="https://github.com/alxtikhonov/high-volume-billing-example">Source</a><a class="btn" href="case-studies.html#high-volume-billing-example">Case study</a></div></div></div>
+<section id="oskerine">
+  <h2>Oskerine · QA automation for n8n</h2>
+  <p class="lead">A sign-up request can return HTTP 200 even when the verification email never arrives. These community nodes let you check both steps and report the outcome.</p>
+  <div class="grid">
+    <article class="card"><div class="body">
+      <h3>QA Toolkit</h3><p>Validate JSON Schema, compare responses by record ID and check latency.</p>
+      <div class="links">
+        <a class="btn" href="https://www.npmjs.com/package/n8n-nodes-qa-toolkit" aria-label="QA Toolkit on npm">npm</a>
+        <a class="btn" href="https://github.com/oskerine/n8n-nodes-qa-toolkit" aria-label="QA Toolkit source on GitHub">Source</a>
+      </div>
+    </div></article>
+    <article class="card"><div class="body">
+      <h3>Mailosaur</h3><p>Test sign-up links, password resets and SMS codes in a test inbox.</p>
+      <div class="links">
+        <a class="btn" href="https://www.npmjs.com/package/n8n-nodes-mailosaur" aria-label="Mailosaur on npm">npm</a>
+        <a class="btn" href="https://github.com/oskerine/n8n-nodes-mailosaur" aria-label="Mailosaur source on GitHub">Source</a>
+      </div>
+    </div></article>
+    <article class="card"><div class="body">
+      <h3>TestRail</h3><p>Create runs from CI and submit test results in bulk.</p>
+      <div class="links">
+        <a class="btn" href="https://www.npmjs.com/package/n8n-nodes-testrail" aria-label="TestRail on npm">npm</a>
+        <a class="btn" href="https://github.com/oskerine/n8n-nodes-testrail" aria-label="TestRail source on GitHub">Source</a>
+      </div>
+    </div></article>
+  </div>
+</section>
 </main>
 <footer class="site"><div class="wrap"><span>© <span data-year>2026</span> Al Tikhonou · Montevideo, Uruguay</span><span><a href="https://github.com/alxtikhonov">GitHub</a> · <a href="https://www.linkedin.com/in/alasdair-thichonov/">LinkedIn</a> · <a href="https://medium.com/@alasdair.thichonov">Medium</a> · <a href="mailto:alasdair.thichonov@outlook.com">Email</a></span></div></footer>
 <script src="site.js"></script>

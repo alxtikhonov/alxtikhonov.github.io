@@ -1,10 +1,26 @@
 {
-  "generatedAt": "2026-12-17T07:24:25Z",
+  "generatedAt": "2026-12-18T11:16:49Z",
   "user": "alxtikhonov",
   "source": "https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aalxtikhonov&type=pullrequests",
-  "totalMergedPullRequests": 19,
-  "totalRepositories": 6,
+  "totalMergedPullRequests": 20,
+  "totalRepositories": 7,
   "repositories": [
+    {
+      "repository": "RakTikoo/icslint",
+      "url": "https://github.com/RakTikoo/icslint",
+      "mergedCount": 1,
+      "firstMergedAt": "2026-12-17T16:20:45Z",
+      "latestMergedAt": "2026-12-17T16:20:45Z",
+      "pullRequests": [
+        {
+          "number": 10,
+          "title": "docs: add a worked CI recipe and pre-commit example to the README",
+          "url": "https://github.com/RakTikoo/icslint/pull/10",
+          "mergedAt": "2026-12-17T16:20:45Z",
+          "comments": 3
+        }
+      ]
+    },
     {
       "repository": "chandraphp/bedrock-core",
       "url": "https://github.com/chandraphp/bedrock-core",

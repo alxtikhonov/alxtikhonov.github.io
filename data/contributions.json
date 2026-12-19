@@ -1,10 +1,26 @@
 {
-  "generatedAt": "2026-12-18T11:16:49Z",
+  "generatedAt": "2026-12-19T10:45:51Z",
   "user": "alxtikhonov",
   "source": "https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aalxtikhonov&type=pullrequests",
-  "totalMergedPullRequests": 20,
-  "totalRepositories": 7,
+  "totalMergedPullRequests": 21,
+  "totalRepositories": 8,
   "repositories": [
+    {
+      "repository": "aniru-dh21/snap-validate",
+      "url": "https://github.com/aniru-dh21/snap-validate",
+      "mergedCount": 1,
+      "firstMergedAt": "2026-12-19T10:06:35Z",
+      "latestMergedAt": "2026-12-19T10:06:35Z",
+      "pullRequests": [
+        {
+          "number": 150,
+          "title": "Accept string and timestamp values for cardExpiry now",
+          "url": "https://github.com/aniru-dh21/snap-validate/pull/150",
+          "mergedAt": "2026-12-19T10:06:35Z",
+          "comments": 2
+        }
+      ]
+    },
     {
       "repository": "RakTikoo/icslint",
       "url": "https://github.com/RakTikoo/icslint",

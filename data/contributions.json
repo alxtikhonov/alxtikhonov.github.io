@@ -1,10 +1,42 @@
 {
-  "generatedAt": "2026-12-19T10:45:51Z",
+  "generatedAt": "2026-12-20T10:48:44Z",
   "user": "alxtikhonov",
   "source": "https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aalxtikhonov&type=pullrequests",
-  "totalMergedPullRequests": 21,
-  "totalRepositories": 8,
+  "totalMergedPullRequests": 23,
+  "totalRepositories": 10,
   "repositories": [
+    {
+      "repository": "wiseaidev/frozndict",
+      "url": "https://github.com/wiseaidev/frozndict",
+      "mergedCount": 1,
+      "firstMergedAt": "2026-12-20T09:32:33Z",
+      "latestMergedAt": "2026-12-20T09:32:33Z",
+      "pullRequests": [
+        {
+          "number": 33,
+          "title": "bench: add mixed-key and fresh string lookup benchmarks",
+          "url": "https://github.com/wiseaidev/frozndict/pull/33",
+          "mergedAt": "2026-12-20T09:32:33Z",
+          "comments": 0
+        }
+      ]
+    },
+    {
+      "repository": "nolawi/codegrowth",
+      "url": "https://github.com/nolawi/codegrowth",
+      "mergedCount": 1,
+      "firstMergedAt": "2026-12-19T12:23:04Z",
+      "latestMergedAt": "2026-12-19T12:23:04Z",
+      "pullRequests": [
+        {
+          "number": 232,
+          "title": "Validate readme paths stay inside the repo (#220)",
+          "url": "https://github.com/nolawi/codegrowth/pull/232",
+          "mergedAt": "2026-12-19T12:23:04Z",
+          "comments": 1
+        }
+      ]
+    },
     {
       "repository": "aniru-dh21/snap-validate",
       "url": "https://github.com/aniru-dh21/snap-validate",

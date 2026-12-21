@@ -23,8 +23,8 @@
 <div class="card project" id="deployment-risk-analyzer" style="margin:18px 0"><img src="assets/projects/deployment-risk-analyzer.png" alt="deployment-risk-analyzer"><div class="body"><span class="tag">5 · Infrastructure</span><h3>deployment-risk-analyzer</h3><p>Infrastructure changes need review before deployment. deployment-risk-analyzer validates Terraform, Helm and Kubernetes manifests, applies policy checks, scores risk and produces PR-ready reports.</p><p class="muted"><strong>Stack:</strong> Python, policy engine, Terraform, Helm, Kubernetes</p><div class="links"><a class="btn" href="https://github.com/alxtikhonov/deployment-risk-analyzer">Source</a><a class="btn" href="case-studies.html#deployment-risk-analyzer">Case study</a></div></div></div>
 <div class="card project" id="high-volume-billing-example" style="margin:18px 0"><img src="assets/projects/high-volume-billing-example.png" alt="high-volume-billing-example"><div class="body"><span class="tag">6 · Backend Architecture</span><h3>high-volume-billing-example</h3><p>Complementary to cdr_billing: this example demonstrates an online Go billing transaction path with API, workers, Redis, PostgreSQL and a load simulator.</p><p class="muted"><strong>Stack:</strong> Go, Redis, PostgreSQL, Docker</p><div class="links"><a class="btn" href="https://github.com/alxtikhonov/high-volume-billing-example">Source</a><a class="btn" href="case-studies.html#high-volume-billing-example">Case study</a></div></div></div>
 <section id="oskerine">
-  <h2>Oskerine · QA automation for n8n</h2>
-  <p class="lead">A sign-up request can return HTTP 200 even when the verification email never arrives. These community nodes let you check both steps and report the outcome.</p>
+  <h2>Oskerine · QA automation for n8n and Python</h2>
+  <p class="lead">A sign-up request can return HTTP 200 even when the verification email never arrives. These community nodes and pytest/CI packages let you check both sides, enforce latency budgets and report the outcome.</p>
   <div class="grid">
     <article class="card"><div class="body">
       <h3>QA Toolkit</h3><p>Validate JSON Schema, compare responses by record ID and check latency.</p>
@@ -45,6 +45,27 @@
       <div class="links">
         <a class="btn" href="https://www.npmjs.com/package/n8n-nodes-testrail" aria-label="TestRail on npm">npm</a>
         <a class="btn" href="https://github.com/oskerine/n8n-nodes-testrail" aria-label="TestRail source on GitHub">Source</a>
+      </div>
+    </div></article>
+    <article class="card"><div class="body">
+      <h3>api-sla-gate</h3><p>Declare HTTP probes and SLA budgets in YAML; run them as a CLI or GitHub Action with assertions and JSON/Markdown reports.</p>
+      <div class="links">
+        <a class="btn" href="https://pypi.org/project/api-sla-gate/" aria-label="api-sla-gate on PyPI">PyPI</a>
+        <a class="btn" href="https://github.com/oskerine/api-sla-gate" aria-label="api-sla-gate source on GitHub">Source</a>
+      </div>
+    </div></article>
+    <article class="card"><div class="body">
+      <h3>pytest-sla</h3><p>Enforce latency, availability and error-rate budgets with a pytest marker, percentile reports and excluded warm-up samples.</p>
+      <div class="links">
+        <a class="btn" href="https://pypi.org/project/pytest-sla/" aria-label="pytest-sla on PyPI">PyPI</a>
+        <a class="btn" href="https://github.com/oskerine/pytest-sla" aria-label="pytest-sla source on GitHub">Source</a>
+      </div>
+    </div></article>
+    <article class="card"><div class="body">
+      <h3>pytest-mailosaur</h3><p>Test Mailosaur email and SMS flows with pytest fixtures: unique addresses, code and link extraction, attachment downloads and cleanup.</p>
+      <div class="links">
+        <a class="btn" href="https://pypi.org/project/pytest-mailosaur/" aria-label="pytest-mailosaur on PyPI">PyPI</a>
+        <a class="btn" href="https://github.com/oskerine/pytest-mailosaur" aria-label="pytest-mailosaur source on GitHub">Source</a>
       </div>
     </div></article>
   </div>
